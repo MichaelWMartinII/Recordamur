@@ -49,9 +49,11 @@ def who_and_when(person, day):
 
 
 def free_port():
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        return s.getsockname()[1]
+    while True:   # below the range the system hands to outgoing connections, so none can take it before the server does
+        port = random.randrange(20000, 30000)
+        with socket.socket() as s:
+            if s.connect_ex(("127.0.0.1", port)):
+                return port
 
 
 def session(kind, mem, person, day, message, log):
@@ -91,6 +93,8 @@ def session(kind, mem, person, day, message, log):
         server = subprocess.Popen([*clock, str(BIN / "recordamur"), "team", "serve", "--port", str(port)], env=home,
                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
         for _ in range(100):
+            if server.poll() is not None:
+                raise RuntimeError(f"{log}: the team server stopped by itself")
             try:
                 urllib.request.build_opener(urllib.request.ProxyHandler({})).open(f"http://127.0.0.1:{port}/health", timeout=1)
                 break
