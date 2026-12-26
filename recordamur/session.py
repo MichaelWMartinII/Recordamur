@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from datetime import datetime
 
 from .graph import Graph
 from .schema import NodeType, EdgeType, ZONE_ARCHIVED, new_id, now_iso
@@ -411,6 +412,38 @@ def relink(graph: Graph, apply: bool = False) -> dict:
     if not apply:
         graph._load()
     return {"loose": len(loose), "links": links, "still_loose": still, "examples": examples}
+
+
+def wrongly_archived(graph: Graph) -> list[tuple[str, str]]:
+    """
+    (archived id, the id that replaced it) for facts cleanup should have kept.
+
+    Up to 2.0.1 cleanup archived a fact when a newer one merely looked like
+    it, such as another client's router. A correction somebody made is left
+    alone: it archives the old fact in the moment the new one is written.
+    """
+    from .pipeline.reflector import replaces
+    found = []
+    by_old: dict[str, list] = {}
+    for edge in graph.all_edges():
+        if edge.type == EdgeType.SUPERSEDES:
+            by_old.setdefault(edge.target_id, []).append(graph.get_node(edge.source_id))
+    for old_id, newer in by_old.items():
+        old = graph.get_node(old_id)
+        if old is None or old.zone != ZONE_ARCHIVED or not old.superseded_at or None in newer:
+            continue
+        when = datetime.fromisoformat(old.superseded_at)
+        by_cleanup = all(abs((when - datetime.fromisoformat(n.created_at)).total_seconds()) > 5 for n in newer)
+        if by_cleanup and not any(replaces(n, old) for n in newer):
+            found.append((old_id, newer[0].id))
+    return sorted(found, key=lambda pair: graph.get_node(pair[0]).created_at)
+
+
+def restore(ids: list[str], graph: Graph) -> int:
+    """Make archived facts current again. Written straight to disk, then the graph is reloaded."""
+    done = store.revive(ids, graph.path)
+    graph._load()
+    return done
 
 
 def query(

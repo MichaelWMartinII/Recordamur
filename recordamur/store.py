@@ -332,6 +332,19 @@ def _delete(conn: sqlite3.Connection, table: str, ids: list[str]) -> None:
         conn.execute(f"DELETE FROM {table} WHERE id IN ({','.join('?' * len(chunk))})", chunk)
 
 
+def revive(ids: list[str], path: Path = DEFAULT_GRAPH_PATH) -> int:
+    """Undo a supersession. The only way back: an ordinary save never revives a superseded fact."""
+    conn = _connect(path)
+    done = 0
+    with conn:
+        for nid in ids:
+            changed = conn.execute("UPDATE nodes SET zone = 'active', superseded_at = NULL WHERE id = ? AND superseded_at IS NOT NULL", (nid,)).rowcount
+            if changed:
+                conn.execute("DELETE FROM edges WHERE target_id = ? AND type = 'SUPERSEDES'", (nid,))
+            done += changed
+    return done
+
+
 def save_changes(
     path: Path,
     nodes: tuple[list[dict], list[dict]],

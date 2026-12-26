@@ -67,6 +67,28 @@ def cmd_relink(args, graph: Graph) -> None:
         print("Run again with --apply to do it. Back up first: recordamur backup")
 
 
+def cmd_restore(args, graph: Graph) -> None:
+    pairs = session.wrongly_archived(graph)
+    if args.ids:
+        wanted = [i.lstrip("#") for i in args.ids]
+        unknown = [i for i in wanted if i not in {old for old, _ in pairs}]
+        if unknown:
+            raise SystemExit("Not on the list: " + ", ".join(f"#{i}" for i in unknown) + ". Run recordamur restore to see it.")
+        pairs = [p for p in pairs if p[0] in wanted]
+    if not pairs:
+        print("Cleanup has archived nothing it should have kept.")
+        return
+    apply = args.apply or bool(args.ids)
+    print(f"{'Restoring' if apply else 'Cleanup may have wrongly archived'} {len(pairs)} fact{'s' if len(pairs) != 1 else ''}:")
+    for old, new in pairs:
+        print(f"  #{old} {session._clip(graph.get_node(old).content, 110)}\n      was replaced by: {session._clip(graph.get_node(new).content, 110)}")
+    if apply:
+        print(f"Restored {session.restore([old for old, _ in pairs], graph)}.")
+    else:
+        print("Nothing changed. Back up first with recordamur backup. Then run this again with --apply to restore them all,\n"
+              "or with the ids of the ones to restore. Some may really be out of date: leave those out.")
+
+
 def cmd_get(args, graph: Graph) -> None:
     print(session.get([i for i in " ".join(args.ids).replace(",", " ").split() if i], graph))
 
@@ -874,6 +896,9 @@ def main() -> None:
     # tidy
     p_relink = sub.add_parser("relink", help="Link facts that are linked to nothing (dry run unless --apply)")
     p_relink.add_argument("--apply", action="store_true", help="Actually add the links")
+    p_restore = sub.add_parser("restore", help="Bring back facts that cleanup wrongly archived (lists them unless --apply)")
+    p_restore.add_argument("ids", nargs="*", help="Restore only these")
+    p_restore.add_argument("--apply", action="store_true", help="Restore them all")
     p_tidy = sub.add_parser("tidy", help="Re-split long memories into small facts (dry run unless --apply)")
     p_tidy.add_argument("--apply", action="store_true", help="Actually rewrite the graph")
     p_tidy.add_argument("--undo", action="store_true", help="Rejoin pieces a previous tidy split off")
@@ -1000,6 +1025,7 @@ def main() -> None:
         "consolidate": cmd_consolidate,
         "tidy": cmd_tidy,
         "relink": cmd_relink,
+        "restore": cmd_restore,
         "review-session": cmd_review_session,
         "forget": cmd_forget,
         "receipts": cmd_receipts,

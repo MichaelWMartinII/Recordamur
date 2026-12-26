@@ -34,7 +34,7 @@ from typing import Any
 from ..graph import Graph
 from ..schema import Node, NodeType, EdgeType, ZONE_ACTIVE, ZONE_ARCHIVED, now_iso, new_id
 from .. import store
-from ..values import corrects, value_changed
+from ..values import core, corrects, renames, same_thing, value_changed
 
 _PREF_STOPWORDS = frozenset({
     # Articles / pronouns / conjunctions
@@ -81,7 +81,8 @@ def _significant_words(text: str) -> set[str]:
     out = set()
     for w in text.lower().split():
         w = w.strip(".,;:!?()[]\"'")
-        if w and w not in _STOP and len(w) > 2:
+        # A short word with a digit is a value: "X2" and "X3" are different things.
+        if w and w not in _STOP and (len(w) > 2 or re.search(r"\d", w)):
             out.add(w)
     return out
 
@@ -173,6 +174,34 @@ def _strip_shared_prefix(a: str, b: str) -> tuple[str, str]:
     return a, b
 
 
+def _names(text: str) -> set[str]:
+    """Names and amounts: the words two facts must share to be about the same thing."""
+    words = [w.strip(".,;:!?()[]\"'*`") for w in text.split()]
+    words = [re.sub(r"['’]s?$", "", w) for w in words]
+    return {w.lower() for i, w in enumerate(words) if re.search(r"\d", w) or (re.search("[A-Z]", w) and (i or not w[1:].islower()))}
+
+
+def _denies(new: str, old: str, min_containment: float = 0.7) -> bool:
+    """
+    Does the newer text say the older one is not (or no longer) so?  It has to
+    name everything the older one names: "Alder no longer uses Stripe" leaves
+    "Birch uses Stripe" and "Alder uses Square" alone.
+    """
+    mine, theirs = _significant_words(new), _significant_words(old)
+    if len(theirs) < _MIN_SIGNIFICANT or not _polarity_differs(new, old) or not same_thing(new, old):
+        return False
+    return _names(old) <= _names(new) and len(mine & theirs) / len(theirs) >= min_containment
+
+
+def _says_more(new: str, old: str, min_sim: float) -> bool:
+    """The newer text says all the older one does, and nothing in it is a different value."""
+    mine, theirs = _significant_words(new), _significant_words(old)
+    if not same_thing(new, old):
+        return False
+    return len(theirs) >= _MIN_SIGNIFICANT and theirs <= mine and not value_changed(new, old) \
+        and not _polarity_differs(new, old) and _jaccard(new, old) >= min_sim
+
+
 def _labels_differ(a: str, b: str) -> bool:
     la, lb = _LABEL.match(a), _LABEL.match(b)
     return bool(la and lb and la.group(1).strip().lower() != lb.group(1).strip().lower())
@@ -203,8 +232,28 @@ _SESSIONS = {NodeType.SESSION, NodeType.SESSION_SUMMARY}
 _EPISODIC = _SESSIONS | {NodeType.EVENT}
 
 
-def likely_conflict(a: Node, b: Node, groups: dict[str, str] | None = None,
-                    min_sim: float = 0.45, min_containment: float = 0.7) -> bool:
+def replaces(new: Node, old: Node, min_sim: float = 0.45) -> bool:
+    """
+    Is ``new`` clearly the current version of ``old``, so that ``old`` can be archived unasked?
+
+    Facts about many similar things (sixty clients, each with a router and a
+    contact) are nearly the same words, so likeness proves nothing. The same
+    thing has to be given another value, denied, or said again with more detail.
+    Anything less leaves both: a fact kept twice can be corrected by hand, and
+    a true one archived is lost to every search.
+    """
+    if new.type != old.type:
+        return False
+    was, now = _strip_shared_prefix(old.content, new.content)
+    if _labels_differ(was, now):
+        return False
+    if old.type in _EPISODIC:   # events happened; "run 17" does not correct "run 16"
+        return _denies(now, was) or (old.type == NodeType.EVENT and corrects(now, was, event=True))
+    return (corrects(now, was) or corrects(core(now), core(was)) or renames(now, was)
+            or _denies(now, was) or _says_more(now, was, min_sim))
+
+
+def likely_conflict(a: Node, b: Node, groups: dict[str, str] | None = None) -> bool:
     """Do two active facts look like competing values for the same thing?
 
     Used at query time to flag the older of two conflicting facts before
@@ -217,14 +266,13 @@ def likely_conflict(a: Node, b: Node, groups: dict[str, str] | None = None,
     if ga == gb:
         return False
     ta, tb = _strip_shared_prefix(a.content, b.content)
-    if _labels_differ(ta, tb) or not _shared_subject(ta, tb):
+    if _labels_differ(ta, tb):
         return False
-    polarity = _polarity_differs(ta, tb)
-    if a.type in _EPISODIC and not polarity:
-        return False
-    if not (polarity or _is_substitution(ta, tb)):
-        return False
-    return _jaccard(ta, tb) >= min_sim or _containment(ta, tb) >= min_containment
+    if b.created_at < a.created_at:
+        ta, tb = tb, ta
+    if _denies(tb, ta):
+        return True
+    return a.type not in _EPISODIC and (renames(tb, ta, sure=False) or corrects(core(tb), core(ta)))
 
 
 class Reflector:
@@ -363,40 +411,7 @@ class Reflector:
                 ga, gb = groups.get(a.id), groups.get(b.id)
                 if ga is not None and ga == gb:
                     continue
-                ta, tb = _strip_shared_prefix(a.content, b.content)
-                if _labels_differ(ta, tb):
-                    continue
-                if a.type not in _SESSIONS and corrects(tb, ta, event=a.type == NodeType.EVENT):
-                    candidates.append((a, b))
-                    continue
-                if not _shared_subject(ta, tb):
-                    continue
-
-                sim = _jaccard(ta, tb)
-                polarity = _polarity_differs(ta, tb)
-                contradicts = polarity or _is_substitution(ta, tb)
-
-                # Events are things that happened; "run 17" does not correct
-                # "run 16". Only an explicit negation retires an event.
-                if a.type in _EPISODIC and not polarity:
-                    continue
-
-                # A contradiction supersedes at any similarity above the floor,
-                # including above dup_threshold — that band is where a rename
-                # would otherwise be merged and one side destroyed.
-                if contradicts and sim >= self.supersede_threshold:
-                    candidates.append((a, b))
-                    continue
-
-                # Same-polarity restatement: the original band.
-                if self.supersede_threshold <= sim < self.dup_threshold:
-                    candidates.append((a, b))
-                    continue
-
-                # A detailed correction of a terse fact scores near zero on
-                # Jaccard purely because of the length gap; containment sees it.
-                if (contradicts
-                        and _containment(ta, tb) >= self.containment_threshold):
+                if replaces(b, a, self.supersede_threshold):
                     candidates.append((a, b))
 
         return candidates

@@ -85,3 +85,70 @@ def corrects(new: str, old: str, event: bool = False) -> bool:
     if event and not before & _PLANS:
         return False
     return bool(before & (_DATE_VERBS if dated else _VERBS))
+
+
+# ---------------------------------------------------------------------------
+# A changed name: "Juniper's router is a Halden X2" / "Juniper's router is an Ostrea 440"
+# ---------------------------------------------------------------------------
+
+_IS = {"is", "are", "was", "were", "lives", "live"}      # one value at a time
+_MAY_HAVE_TWO = {"has", "have", "uses", "use", "runs", "run", "pays", "pay", "keeps", "keep"}
+_SMALL = _FILLER | {"of", "in", "on", "at", "to", "for", "with", "and", "or", "by", "our", "my", "their", "its", "it", "that", "this", "as"}
+_DENIAL = {"does", "do", "did", "not", "no", "longer", "never"}
+# From here on a sentence explains or dates its value. Nothing else is cut: "on staging" says which one it is.
+_ASIDE = re.compile(r",?\s(?:because|since|replacing|previously|taking over|(?:changed|moved|switched|up|down) from|instead of|as of|so that)\b.*", re.I | re.S)
+_DATED = re.compile(rf"\s*\((?=[^)]*(?:{_DATE}))(?:as of|stated|noted|reported|recorded|confirmed|since|decided)\b[^)]*\)", re.I)
+
+
+def core(text: str) -> str:
+    """The claim alone: "Runs at 5am (as of 2 May), moved from 4am because…" → "Runs at 5am"."""
+    text = re.sub(rf"^As of (?:{_DATE}),?\s+", "", _DATED.sub("", text.strip()), flags=re.I)
+    return _ASIDE.sub("", text).strip().rstrip(".")
+
+
+def _claim(text: str) -> tuple[frozenset[str], str, list[str]] | None:
+    """(the words that name the thing, the verb, the words of its value), or None when there is no plain "X is Y"."""
+    words = re.findall(r"[^\s,;:!?\"“”()]+|[,;]", core(text))
+    for i, word in enumerate(words):
+        verb = word.lower()
+        if i and verb in _IS | _MAY_HAVE_TWO:
+            head = [re.sub(r"['’]s?$", "", w.strip(".")) for w in words[:i]]
+            tail = [w.strip(".,;*`'") for w in words[i + 1:]]
+            return (frozenset(w.lower() for w in head if w.lower() not in _SMALL | _DENIAL and w not in ",;"), verb,
+                    [w for w in tail if w and w.lower() not in _SMALL])
+    return None
+
+
+def same_thing(a: str, b: str) -> bool:
+    """False when both plainly name what they are about, and it is not the same thing."""
+    x, y = _claim(a), _claim(b)
+    return x is None or y is None or x[0] == y[0]
+
+
+def renames(new: str, old: str, sure: bool = True) -> bool:
+    """
+    Do both give a value for the same thing, and a different one?
+
+    Every word before the verb must match, because that is where the thing is
+    named: "Alder's contact is Rosa" says nothing about Birch's contact, or
+    about Alder's router.  The words that differ after it must look like names
+    or amounts, so "the server is in Ohio" and "the server is slow" both stand.
+
+    sure=False also accepts verbs that can hold for two values at once ("the
+    shop uses Stripe" / "uses Square"): enough to point at, not to act on.
+    """
+    a, b = _claim(new), _claim(old)
+    if a is None or b is None or a[0] != b[0] or a[1] != b[1] or not a[0]:
+        return False
+    if a[1] in _MAY_HAVE_TWO and sure:
+        return False
+    before = re.split(rf"\s{a[1]}\s", core(new), maxsplit=1, flags=re.I)[0].split()
+    bare_name = all(w[:1].isupper() for w in before if w.lower() not in _SMALL)
+    called = [w.lower() for w in a[2][:1]] == ["called"]
+    if bare_name and a[1] in {"is", "are", "was", "were"} and not called:
+        return False          # "Alder is …" can be followed by any number of true things
+    mine, theirs = {w.lower(): w for w in a[2]}, {w.lower(): w for w in b[2]}
+    changed = [w for k, w in mine.items() if k not in theirs], [w for k, w in theirs.items() if k not in mine]
+    if a[1] in _MAY_HAVE_TWO and len(a[2]) > 1 and not mine.keys() & theirs.keys():
+        return False          # "has 27 computers" / "has an Ostrea router"
+    return all(side and all(re.search(r"[A-Z\d]", w) for w in side) for side in changed)
