@@ -2,6 +2,34 @@
 
 Recordamur was called Dory until version 2.0. Entries below that keep the old name.
 
+## [Unreleased]
+
+### Fixed
+- **Cleanup no longer hides true facts.** `consolidate` archived a fact when a
+  newer one used mostly the same words, so with many similar things it took one
+  client's router for a correction of another's. On test memories of sixty
+  clients it archived 297 of 572 current facts, and 385 of 605. Now it archives
+  none of them. A fact is replaced only when the same thing gets a new value, is
+  denied, or is said again with more detail. When in doubt both are kept.
+- **"May be outdated" points at the right fact.** Search used the same loose
+  rule, and most of these warnings named a fact about something else.
+- **The team server saves the team's work without asking.** It told the AI to ask
+  first, so it saved two facts in six months of a test team's work. It still asks
+  when something may be confidential or is about a person.
+- **Plain facts mentioned in passing are saved.** "Uploads are capped at 20 MB,
+  what is that in bytes?" holds a fact, and the AI used to skip those.
+- **Long sentences stay whole.** One over 240 characters could be cut into halves
+  that made no sense alone.
+
+### Changed
+- In Claude Code the tools used in every session load at the start, not after a
+  search for them.
+
+### Added
+- `recordamur restore` lists facts that cleanup before this version wrongly
+  archived, and brings them back with `--apply`. **If you used 2.0.1 or earlier,
+  back up and run it once.** Some of what it lists may really be out of date.
+
 ## [2.0.1] — 2026-12-26
 
 ### Fixed

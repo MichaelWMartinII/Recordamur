@@ -94,6 +94,7 @@ recordamur query "topic"      # ranked index, one line per fact with an #id (--b
 recordamur get <id> [<id>…]   # full text and links of those facts
 recordamur update <id> "corrected fact"   # replace a fact; the old one is archived as history
 recordamur explain <node_id>  # provenance chain: what superseded it, what it supersedes
+recordamur restore [--apply]  # bring back facts that cleanup before 2.1 wrongly archived; lists them first
 recordamur tidy [--apply]     # split long memories written before 1.3 into small facts (--undo reverses)
 ```
 
@@ -168,7 +169,7 @@ Speed: a query or a write takes about 10 ms with 100 facts, 35 ms with 1,000 and
 
 Good to know:
 
-- **Your own memory is separate.** The team's is in `~/.recordamur/team.db` and has its own tools: `team_query`, `team_get`, `team_observe`, `team_update` and `team_people`. Nothing is copied between the two. Your AI is told to ask before sharing something you may not want shared, but it is the one deciding, so keep an eye on what it saves.
+- **Your own memory is separate.** The team's is in `~/.recordamur/team.db` and has its own tools: `team_query`, `team_get`, `team_observe`, `team_update` and `team_people`. Nothing is copied between the two. Your AI saves facts about the team's work without asking, and says so when it does. It is told to ask first when something may be confidential or is about a person, and never to save secrets, but it is the one deciding, so check `recordamur team log` now and then.
 - **Everyone with a key can read and correct everything.** There are no private areas inside a team's memory.
 - **The name on a fact is the name of the key that saved it.** It tells you whose tool wrote it, not that they checked it.
 - **Connections beyond your own computer need https.** Without a certificate the server refuses to start, unless you pass `--plain-http` because a VPN or an https proxy already protects it.
