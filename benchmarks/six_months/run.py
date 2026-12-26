@@ -10,7 +10,7 @@ Needs the claude command line tool, signed in, and faketime. Set RECORDAMUR_BIN
 to the folder holding the recordamur commands, and WORK to where runs are kept.
 Every session is a new claude process. Stop and start it freely: finished work is kept.
 """
-import datetime, json, os, random, re, shutil, socket, subprocess, sys, time, urllib.request
+import datetime, json, os, random, re, shutil, signal, socket, subprocess, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -84,7 +84,7 @@ def session(kind, mem, person, day, message, log):
                 found[p] = re.search(r"Bearer ([\w-]+)", out).group(1)
             keys.write_text(json.dumps(found))
         server = subprocess.Popen([*clock, str(BIN / "recordamur"), "team", "serve", "--port", str(port)], env=home,
-                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
         for _ in range(100):
             try:
                 urllib.request.build_opener(urllib.request.ProxyHandler({})).open(f"http://127.0.0.1:{port}/health", timeout=1)
@@ -106,7 +106,7 @@ def session(kind, mem, person, day, message, log):
     finally:
         config.unlink()   # it can hold a key
         if server:
-            server.terminate()
+            os.killpg(server.pid, signal.SIGTERM)   # faketime and the server it started
             server.wait()
     lines = [json.loads(line) for line in out.stdout.splitlines() if line.startswith("{")]
     result = next((x for x in lines if x.get("type") == "result"), None)
@@ -132,12 +132,19 @@ def live(kind, run, stop=None):
     base = WORK / f"{kind}-{run}"
     mem = base / "memory"
     mem.mkdir(parents=True, exist_ok=True)
-    done_file = base / "live.jsonl"
+    shutil.rmtree(base / "copying", ignore_errors=True)
+    done_file, before = base / "live.jsonl", base / "before"
+    if before.exists():   # stopped part way through a session: put the memory back as it was before it
+        shutil.rmtree(mem)
+        before.rename(mem)
     done = sum(1 for _ in done_file.open()) if done_file.exists() else 0
     for i, (day, person, message) in list(enumerate(STORY))[done:stop]:
+        shutil.copytree(mem, base / "copying")
+        (base / "copying").rename(before)
         got = session(kind, mem, person, day, message.lstrip("~ "), base / "live" / f"{i:03}.jsonl")
         with done_file.open("a") as f:
             f.write(json.dumps({"i": i, **got}) + "\n")
+        shutil.rmtree(before)
     print(kind, run, "lived", min(len(STORY), stop or len(STORY)), "sessions", flush=True)
 
 
