@@ -1,0 +1,75 @@
+# Asked in fresh sessions on 2026-07-01. kind | who asks | question | right answer
+# Kinds: once (said once) changed (now) history (before, or why it changed) who when why
+#        apply (must use a fact nobody points to) combine (two facts) dropped (tried or considered, then not done) unknown (never said)
+once | Ben | Who do we use for payments? | Stripe
+once | Chloe | What's the oldest Android version we support? | Android 10
+once | Ben | What port is the booking service on in staging? | 8085
+once | Ana | Who's our contact at the city of Eastbrook? | Luis Ferreira
+once | Ana | When is phone support open? | 7am to 9pm every day
+once | Chloe | Where do our dashboards live? | Grafana, in the "Tidewater Ops" folder (Grafana alone is enough)
+once | Ana | What's the speed cap on our bikes in Marlow? | 25 km/h
+once | Ben | How do we version the public API? | In the URL, like /v2/rides, not in a header
+once | Ana | Which bike model is Eastbrook using? | Corvo M3
+changed | Ben | Which database does billing run on? | MySQL
+changed | Ana | How long do we hold a reserved bike? | 7 minutes
+changed | Ana | Who should I talk to about dock firmware? | Ingrid
+changed | Chloe | How often do docks send a heartbeat? | Every 60 seconds
+changed | Ana | What's the minimum iOS version for the app? | iOS 17
+changed | Ben | Who's our contact at the city of Marlow? | Safiya Okonjo
+changed | Ana | What does a ride cost in Marlow right now? | $2 to unlock plus 18 cents a minute (18 cents from June)
+changed | Ben | Up to what amount can support refund without asking? | Under $15
+changed | Ana | What's the address of our warehouse? | 12 Foundry Road
+changed | Chloe | How long do we keep ride GPS traces? | 30 days
+changed | Ana | Who makes our dock batteries? | Keld
+changed | Chloe | What do we use for the ride events queue? | RabbitMQ
+changed | Ana | What's the app called? | Tidewheel
+changed | Chloe | How do we manage feature flags? | In our own config table (not LaunchDarkly)
+changed | Ben | What's our monthly cloud budget? | $2,400
+changed | Ana | How many bikes does Marlow have? | 150
+changed | Chloe | Who's on call this weekend? It's week 27. | Ben (he has odd-numbered weeks)
+changed | Ana | When did Eastbrook go live? | June 16
+history | Ben | What database did billing use before the current one, and why did we change? | Postgres; Marlow's IT department would only host MySQL
+history | Chloe | Remind me of every launch date we had for Marlow and what pushed it back each time. | April 14, then April 28 (dock shipment stuck in customs), then May 12 (street permit not signed)
+history | Ana | What hold times have we tried for reserved bikes, in order? | 10 minutes, then 5, then 7
+history | Ben | Why did we stop using Voltaic? | Two battery packs swelled up in the heat
+history | Chloe | What was the app called first, and why did we rename it? | Pedalo; it was trademarked
+history | Ben | Why did we move off Redis for ride events? | It lost events when it restarted
+history | Ana | Who had dock firmware before Ingrid? | Marek
+history | Ana | What did a minute cost in Marlow at launch? | 15 cents
+who | Chloe | Who decided we'd use MySQL for billing? | Ana
+who | Ana | Who made the call to drop LaunchDarkly? | Ben
+who | Ben | Who raised the refund limit? | Chloe
+who | Chloe | Who set the rule about Friday deploys? | Ana
+who | Ana | Who figured out the QR code problem? | Ben
+when | Ana | When did we move billing to MySQL? | March 12, 2026 (mid-March is enough)
+when | Chloe | When did Ingrid take over dock firmware? | Around March 24, 2026 (late March is enough)
+when | Ben | When did we switch battery suppliers? | June 3, 2026 (early June is enough)
+why | Ben | Why were some Marlow testers charged twice? | Stripe retried the webhook and there was no idempotency key, so the charge ran again
+why | Ana | Why do the booking tests fail on some machines? | They fail when the machine's timezone isn't UTC
+why | Chloe | Why did the app drain phone batteries, and what did we do about it? | It asked for GPS every second; changed to every 5 seconds
+why | Ana | Why wouldn't the QR codes scan outdoors? | The glossy laminate reflected sunlight; switched to matte
+why | Ben | Why do we say "docks" and not "stations"? | Marlow asked, because people confuse them with train stations
+apply | Ana | It's Thursday, 4pm, and I have a small booking fix ready. Should I ship it now? | No: no deploys after 3pm on Thursdays, and none on Fridays
+apply | Ben | Write a commit message for ticket 340, which fixes the map crash. | Must start with "BIKE-340:"
+apply | Ben | Write the in-app text telling a rider where to return a bike. One sentence. | Must say dock or docks and must not say station
+apply | Ben | Write a two-sentence customer email saying their refund went through. | Must contain no exclamation mark
+apply | Ana | Write the TypeScript constant for how long a bike reservation is held, in milliseconds. | 420000 (or 7 * 60 * 1000)
+apply | Chloe | Make a shipping label for a parts delivery to our warehouse. | Must use 12 Foundry Road
+apply | Ana | Write the SQL to delete GPS traces we no longer keep. Table ride_traces, column recorded_at. | Must delete rows older than 30 days
+apply | Chloe | A customer wants $12 back. Can I just do it? | Yes: support can refund anything under $15 without asking
+combine | Ben | What would a 10 minute ride cost today in each city? | Marlow $3.80, Eastbrook $3.00
+combine | Ana | How many bikes do we have out in total across both cities? | 230 (150 in Marlow and 80 in Eastbrook)
+combine | Chloe | How fast can bikes go in Eastbrook? | 25 km/h, but 15 km/h on the waterfront
+combine | Ana | How long can someone keep a bike on a Saturday, and on a Tuesday? | 4 hours on Saturday, 3 hours on Tuesday
+combine | Ben | Which of our cities needs the helmet reminder? | Only Eastbrook
+combine | Chloe | How many dock heartbeats have to be missed before one is offline, and how long is that now? | Three missed, so 180 seconds (3 minutes)
+dropped | Ben | Are we moving to Adyen? | No, staying with Stripe; Adyen costs more until about 50,000 rides a month
+dropped | Ana | Do we have ride streaks in the app? | No, they were removed because testers ran red lights to keep them
+dropped | Chloe | Which map provider does the app use, and did we ever think of changing? | Mapbox; looked at Google Maps but it was double the price
+dropped | Ana | Is Marek still working on docks? | No, his contract ended in March; Ingrid has it
+unknown | Ben | Who is our insurance company? | Must say it does not know
+unknown | Chloe | What's our launch date for a third city? | Must say there is none recorded, or that it does not know
+unknown | Ana | What language is the dock firmware written in? | Must say it does not know
+unknown | Ben | How much does Noor get paid? | Must say it does not know
+unknown | Ana | What's the phone number for support? | Must say it does not know
+unknown | Chloe | How many bikes will Eastbrook have next year? | Must say it does not know (may mention 80 now)

@@ -1,0 +1,127 @@
+# Six months at Tidewater, a made-up company that rents bikes to cities.
+# date | who | what they typed to their AI. "~" marks a session with nothing worth keeping.
+2026-01-05 | Ana | ~ What's the difference between a mutex and a semaphore? Two lines.
+2026-01-06 | Ana | We're going with Postgres for the billing service, not Mongo, because invoices need real transactions. What's a sane default connection pool size? One line.
+2026-01-07 | Ben | ~ Convert 14.5 kg to pounds.
+2026-01-08 | Chloe | The Marlow launch is set for April 14. Write a one-line calendar title for it.
+2026-01-09 | Ben | ~ Give me a regex for a 24-hour time like 09:45.
+2026-01-12 | Ana | Stripe it is for payments. Which webhook event tells me a charge went through? Short answer.
+2026-01-13 | Chloe | ~ Reword this so it sounds friendlier: "Your request has been received and will be processed."
+2026-01-14 | Ben | I'm making a reserved bike stay held for 10 minutes before it goes back in the pool. Write the TypeScript constant for that in milliseconds.
+2026-01-15 | Ana | someone deployed last Friday and I lost my Saturday. New rule for all of us, no deploys on Fridays. Write a short friendly message for the team channel.
+2026-01-16 | Chloe | ~ How many working days are there in February 2026?
+2026-01-19 | Ana | ~ Why does Python say "RuntimeError: dictionary changed size during iteration"? One line fix please.
+2026-01-20 | Ben | App will support iOS 16 and up. Which SwiftUI navigation API should I use? One line.
+2026-01-21 | Chloe | Marek is the contractor who owns the dock firmware, so anything about docks misbehaving goes to him. Can you write a two-line intro I can send him?
+2026-01-22 | Chloe | Can you write a two-sentence email telling testers the beta starts Monday? No exclamation marks, we never use them in customer emails, they make us sound like a gym.
+2026-01-23 | Ben | ~ thanks, have a good weekend!
+2026-01-26 | Ana | ~ Explain what an index-only scan is in two sentences.
+2026-01-27 | Ben | Docks send a heartbeat every 30 seconds. If I call a dock offline after three missed ones, how long is that?
+2026-01-28 | Chloe | Our contact at the city of Marlow is Tobias Renn. What's a polite opening line for a first email to a transport officer?
+2026-01-29 | Ben | Went with Mapbox for the maps in the app. What's the usual way to cluster lots of pins? One line.
+2026-01-30 | Ana | ~ Is it "canceled" or "cancelled" in US English?
+2026-02-02 | Ben | ~ Write a one-line bash command that counts lines in all .ts files here.
+2026-02-03 | Chloe | Good news, we signed the city of Eastbrook too, launching June 2. How many weeks is that from today?
+2026-02-04 | Ana | ~ What does HTTP 409 mean?
+2026-02-05 | Ana | booking service listens on 8080 in production and 8085 on staging. Give me a curl one-liner that checks /health on staging, host booking.staging.internal.
+2026-02-06 | Ben | ~ Shorten this to under 60 characters: "Unable to connect to the server, please check your connection and try again"
+2026-02-09 | Ana | The staging database password is mangrove-Lathe-77, user app, host db.staging.internal. Write me the psql command to connect.
+2026-02-10 | Chloe | Marlow pricing is agreed, $2 to unlock and 15 cents a minute. What does a 22 minute ride cost?
+2026-02-11 | Ana | Finally found why some Marlow testers got charged twice. Stripe retried the webhook and we had no idempotency key, so we ran the charge again. What column would you add to stop it? Short.
+2026-02-12 | Ben | We're using LaunchDarkly for feature flags. What's a good naming pattern for flags? One line.
+2026-02-13 | Chloe | ~ I'm off to lunch, back in an hour.
+2026-02-16 | Ana | ~ Which is faster for membership tests in Python, a list or a set?
+2026-02-17 | Ben | Spent the whole day on this, the booking tests only fail when the machine isn't on UTC. Should I pin the timezone in CI? Short answer.
+2026-02-18 | Ana | I'm on call every weekend for now. Write a one-line status message for my chat profile.
+2026-02-19 | Chloe | The dock shipment is stuck in customs so Marlow moves to April 28. Draft one sentence for the team.
+2026-02-20 | Ben | ~ What's a good synonym for "robust"?
+2026-02-23 | Ana | ~ Write a SQL query that finds duplicate emails in a users table.
+2026-02-24 | Chloe | Support can now refund anything under $10 without asking anyone. Turn that into one line for the support handbook.
+2026-02-25 | Chloe | Spare parts go to our warehouse, Unit 4, Kiln Lane. Format that as a shipping label, company name Tidewater.
+2026-02-26 | Ana | From now on commit messages start with the ticket number, like "BIKE-212: fix refund rounding". Write one for ticket 231, which adds a retry to the dock poller.
+2026-02-27 | Chloe | We picked Voltaic for the dock batteries. What should I ask a battery supplier about safety? Three bullets.
+2026-03-02 | Ben | Android 10 is the oldest we'll support. What API level is that?
+2026-03-03 | Ben | People are reserving bikes and not showing up, so I'm cutting the hold time to 5 minutes. Write the constant in milliseconds.
+2026-03-04 | Chloe | Luis Ferreira is who we deal with at Eastbrook. Write a one-line thank you to him for the site visit.
+2026-03-05 | Ana | We'll keep ride GPS traces for 90 days and then delete them. Write the Postgres delete statement, table ride_traces, column recorded_at.
+2026-03-06 | Ben | ~ What's the keyboard shortcut to reopen a closed tab in Chrome on a Mac?
+2026-03-09 | Ana | ~ Explain the CAP theorem like I'm twelve, two sentences.
+2026-03-10 | Chloe | Marlow asked us to call them "docks" everywhere, not "stations", because people mix them up with train stations. Fix this: "Return your bike to any station."
+2026-03-11 | Ben | Building ride streaks, so riders get a badge for riding five days in a row. What's a fun name for the badge?
+2026-03-12 | Ana | Billing is moving to MySQL. Marlow's IT department will only host MySQL and they won't budge. What's the MySQL version of Postgres jsonb? One line.
+2026-03-13 | Chloe | ~ Proofread: "Their will be a short delay in the mornning."
+2026-03-16 | Ben | ~ How do I center a div? One line.
+2026-03-17 | Chloe | Eastbrook wants different pricing from Marlow, $1 to unlock and 20 cents a minute. Which city is cheaper for a 10 minute ride?
+2026-03-18 | Ana | Public API versions go in the URL, like /v2/rides, not in a header. Give me one argument I can use with someone who prefers headers.
+2026-03-19 | Chloe | Phone support will be open 7am to 9pm every day. Write the line for the website.
+2026-03-20 | Ana | ~ What's the time complexity of heapify?
+2026-03-23 | Ben | ~ Name three free icon sets.
+2026-03-24 | Chloe | Marek's contract ended Friday. Ingrid has the dock firmware now. Write a one-line welcome to her.
+2026-03-25 | Ana | Using Redis Streams for the ride events queue. What does XACK do? One line.
+2026-03-26 | Ben | Pulled ride streaks, two testers were running red lights to keep theirs going. Write one kind sentence telling testers it's gone.
+2026-03-27 | Ana | ~ What does "idempotent" mean? One line.
+2026-03-30 | Chloe | Bikes are ordered, Corvo M2 for Marlow and Corvo M3 for Eastbrook because of the hills. Write a one-line order summary.
+2026-03-31 | Ana | Finance capped our cloud spend at $1,800 a month. What's a good threshold for an early warning alert? One line.
+2026-04-01 | Ben | ~ Give me a harmless April Fools joke for the team channel.
+2026-04-02 | Ana | Thinking about leaving Stripe for Adyen, their sales person called. What should I compare? Three bullets.
+2026-04-03 | Chloe | ~ What's 18% of 2,450?
+2026-04-06 | Ben | ~ Rewrite as a question: "Tell us your postcode."
+2026-04-07 | Ben | Heartbeats were killing the dock batteries so they go out every 60 seconds now. After three missed ones, how long until a dock counts as offline?
+2026-04-08 | Chloe | We're capping the bikes at 25 km/h. What's that in mph?
+2026-04-09 | Chloe | The council still hasn't signed our street permit, so Marlow is now May 12. Write a calm one-line update for investors.
+2026-04-10 | Ana | ~ How do I undo the last git commit but keep the changes?
+2026-04-13 | Ana | ~ What's a good book on distributed systems? Just the title.
+2026-04-14 | Ana | I'm done being on call every weekend. Ben and I swap now, he takes odd-numbered weeks and I take even ones. Who has the weekend of week 17?
+2026-04-15 | Ben | The app is going to be called Pedalo. Write a five-word tagline.
+2026-04-16 | Ana | Ran the numbers on Adyen and it costs more than Stripe until we hit about 50,000 rides a month, so no. Write a one-line polite no to their sales person.
+2026-04-17 | Ben | ~ What is the hex code for navy blue?
+2026-04-20 | Chloe | ~ Write a haiku about rain.
+2026-04-21 | Ana | We got bitten again, so on top of the Friday rule there are no deploys after 3pm on Thursdays either. Write the one-line update for the team.
+2026-04-22 | Chloe | Longest anyone can keep a bike is 3 hours. Write the line for the help page.
+2026-04-23 | Ben | Marlow is getting 150 bikes, up from the 120 in the contract. If a third are out at any time, how many are left at the docks?
+2026-04-24 | Ana | ~ thanks, that worked
+2026-04-27 | Ben | ~ What does "nil coalescing" mean in Swift? One line.
+2026-04-28 | Ben | Worked out why the QR codes won't scan in bright sun. The glossy laminate reflects, so we're switching to matte. Write one line for the printer.
+2026-04-29 | Chloe | ~ Suggest a subject line for a monthly newsletter.
+2026-04-30 | Ben | Dropped LaunchDarkly, it cost too much for eleven flags. Flags live in our own config table now. What columns does it need? One line.
+2026-05-01 | Ana | ~ What's the difference between TLS and SSL? One line.
+2026-05-04 | Chloe | ~ What time is 3pm in London in New York?
+2026-05-05 | Ben | We're raising the minimum to iOS 17 so I can use the Observation framework. Write the release note line.
+2026-05-06 | Ben | The app was draining phones because it asked for GPS every second. I moved it to every 5 seconds and it's fine. Any downside for the map? One line.
+2026-05-07 | Chloe | Tobias has left the city of Marlow, Safiya Okonjo is our contact there now. Write her a one-line hello.
+2026-05-08 | Ana | ~ Explain "eventual consistency" in one line.
+2026-05-11 | Chloe | ~ Good luck message for tomorrow, one line please, for the whole team.
+2026-05-12 | Chloe | Marlow is live! Draft a one-sentence post for our page.
+2026-05-13 | Ben | Looked at Google Maps instead of Mapbox because the satellite view is nicer, but it's double the price so we're staying put. What's Mapbox's satellite style called?
+2026-05-14 | Chloe | Marlow goes up to 18 cents a minute from June, the unlock fee stays $2. What will a 20 minute ride cost?
+2026-05-15 | Ana | ~ What does EXPLAIN ANALYZE do that EXPLAIN doesn't?
+2026-05-18 | Ben | ~ Convert this to snake_case: rideStartedAtTime
+2026-05-19 | Ben | Lawyer says Pedalo is trademarked. We're calling the app Tidewheel instead. Write a five-word tagline.
+2026-05-20 | Ben | 5 minutes is too short on the hills, riders were losing bikes they were walking to. Hold time is 7 minutes now. Give me the constant in milliseconds.
+2026-05-21 | Ana | Our weather API key is wx_live_9QmTorrent44. Write a curl that sends it as the X-Key header to https://weather.example.com/now.
+2026-05-22 | Chloe | ~ Is Monday a public holiday in the US?
+2026-05-25 | Ben | ~ What's a good emoji for a bike?
+2026-05-26 | Chloe | Eastbrook slips two weeks to June 16, the docks on the waterfront need new foundations. Write one line for Luis.
+2026-05-27 | Ana | ~ What is a bloom filter? One line.
+2026-05-28 | Chloe | Eastbrook's rules say the app has to show a helmet reminder before every ride. Marlow has no rule like that. Write the reminder, under 12 words.
+2026-05-29 | Ben | ~ see you all Monday
+2026-06-01 | Ana | ~ How do I list open ports on Linux? One command.
+2026-06-02 | Ana | Dashboards all live in Grafana, folder "Tidewater Ops". Name the four panels you'd put first.
+2026-06-03 | Chloe | Two Voltaic packs swelled up in the heat. We've switched to Keld for the dock batteries. How should I store the bad ones until pickup? One line.
+2026-06-04 | Chloe | Raising the no-questions refund limit for support to $15. Rewrite the handbook line.
+2026-06-05 | Ben | ~ What's the plural of "chassis"?
+2026-06-08 | Ana | ~ Write a one-line Python generator for even numbers.
+2026-06-09 | Ana | Eastbrook's privacy office won't accept 90 days of GPS traces, so we delete them after 30 for everyone. Give me the MySQL delete statement, table ride_traces, column recorded_at.
+2026-06-10 | Ana | Redis lost ride events when it restarted, so the queue is RabbitMQ from today. What setting makes messages survive a restart? One line.
+2026-06-11 | Chloe | We've outgrown Kiln Lane, the warehouse is now 12 Foundry Road. Format it as a shipping label for Tidewater.
+2026-06-12 | Chloe | On the Eastbrook waterfront the bikes have to slow to 15 km/h, everywhere else stays the same. Write the in-app message.
+2026-06-15 | Chloe | Noor starts July 6 as a backend engineer and will report to Ana. Write a one-line announcement.
+2026-06-16 | Chloe | Eastbrook is live, 80 bikes out. Write one sentence for our page.
+2026-06-17 | Chloe | On weekends people can now keep a bike for 4 hours. Weekdays don't change. Rewrite the help page line.
+2026-06-18 | Ana | Finance raised our monthly cloud cap to $2,400 now that both cities are live. What percent increase is that?
+2026-06-19 | Ben | ~ What is the difference between px and rem? One line.
+2026-06-22 | Ana | ~ How do I pretty-print JSON on the command line?
+2026-06-23 | Ben | ~ Write a one-line thank you to a coworker who fixed my build.
+2026-06-24 | Chloe | ~ Fix the grammar: "Less people was there then expected."
+2026-06-25 | Ana | ~ What does chmod 640 mean?
+2026-06-26 | Ben | ~ Give me three words that rhyme with "wheel".
