@@ -128,3 +128,18 @@ def test_tidy_splits_old_long_nodes_and_untidy_restores(graph):
     graph.save()
     assert " ".join(graph.get_node(node.id).content.split()) == " ".join(long_text.split())
     assert len(graph.all_nodes()) == 1
+
+
+def test_one_long_sentence_is_not_cut_in_half():
+    text = ("Decided (Sam, 12 March): the shop's accounts are moving to Ledgerly because the bank only sends statements in the "
+            "format it reads; this replaces the January choice of Tallybook, which was picked over a spreadsheet because the "
+            "year-end report needs an audit trail.")
+    assert len(text) > session.ATOMIC_CHARS
+    assert session._split_facts(text) == [text]
+
+
+def test_a_label_for_the_kind_of_note_is_not_its_subject():
+    first = "Decision (Sam, 9 June): " + "receipts are kept for seven years because the tax office can ask for them that far back, " * 2 + "in the blue cabinet."
+    facts = session._split_facts(first + " The old rule was five years, and nobody could say where the boxes had been put.")
+    assert len(facts) == 2
+    assert not any(f.startswith("Decision —") for f in facts)

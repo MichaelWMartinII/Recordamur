@@ -130,3 +130,19 @@ def test_memory_observe_reports_correction(mcp_db):
             "Bluebird then Juniper at about 900 dollars per month until it is cleared")
     memory_observe(base.format("$18,420"))
     assert "Corrected" in memory_observe(base.format("$19,055"))
+
+
+def test_everyday_tools_are_not_hidden_behind_a_tool_search():
+    import asyncio
+    from recordamur.mcp_server import EVERYDAY, build
+
+    tools = {t.name: (t.meta or {}) for t in asyncio.run(build().list_tools())}
+    assert {n for n, meta in tools.items() if meta.get("anthropic/alwaysLoad")} == {t.__name__ for t in EVERYDAY}
+
+
+def test_both_servers_say_to_save_facts_mentioned_in_passing():
+    from recordamur import mcp_server, team
+    from recordamur.mcp_text import WHAT_TO_SAVE
+
+    for text in (mcp_server.INSTRUCTIONS, team.INSTRUCTIONS):
+        assert WHAT_TO_SAVE in text and "without being asked" in text and "secret" in text
