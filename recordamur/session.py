@@ -503,6 +503,7 @@ def _flag_conflicts(scores: dict[str, float], graph: Graph) -> dict[str, str]:
 
 
 ATOMIC_CHARS = 240        # a stored fact longer than this is split
+SENTENCE_CHARS = 2 * ATOMIC_CHARS   # but one sentence is only broken up past this: half of one rarely makes sense
 DUPLICATE_JACCARD = 0.9   # term overlap at which a new fact is treated as one we already have
 FRAGMENT_CHARS = 60       # a split piece shorter than this joins the fact before it
 
@@ -683,7 +684,7 @@ def _pieces(text: str) -> list[str]:
     for sentence in _SENTENCE_END.split(text):
         if not sentence:
             continue
-        if len(sentence) <= ATOMIC_CHARS:
+        if len(sentence) <= SENTENCE_CHARS:
             out.append(sentence)
             continue
         for clause in _CLAUSE.split(sentence):
@@ -711,6 +712,10 @@ def _pack(text: str) -> list[str]:
     return facts
 
 
+# "Decided (Ana, 9 June): …" says what kind of note it is, not what it is about
+_NOT_SUBJECTS = {"decided", "decision", "update", "updated", "note", "noted", "cause", "cause found", "rule", "correction", "reminder"}
+
+
 def _subject(text: str) -> str:
     """The thing a paragraph is about, when it opens by naming it:
     "ElwinRansom — local AI companion…", "Pellucid: finance dashboard…"."""
@@ -718,7 +723,7 @@ def _subject(text: str) -> str:
     if not m:
         return ""
     subj = m.group(1).strip(" *")
-    return subj if 2 <= len(subj) <= 40 and subj.lower() not in _STOPWORDS else ""
+    return subj if 2 <= len(subj) <= 40 and subj.lower() not in _STOPWORDS | _NOT_SUBJECTS else ""
 
 
 def _split_facts(content: str) -> list[str]:

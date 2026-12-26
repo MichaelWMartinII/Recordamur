@@ -18,6 +18,7 @@ from .graph import Graph
 from .schema import NodeType
 from .paths import configured_db
 from . import session
+from .mcp_text import ALWAYS_LOAD, WHAT_TO_SAVE
 from .visualize import open_visualization
 
 
@@ -210,20 +211,20 @@ INSTRUCTIONS = (
         "call it at the start of a session and when the topic changes. "
         "memory_get(ids) opens the full text of any line. "
         "memory_observe stores one short fact per call (a sentence, not a summary). "
-        "Save as you go, without being asked: when the user mentions a decision, a preference, a change of plan, "
-        "who owns something, or the cause of a problem, save it in the same turn, even if their question is about "
-        "something else. Skip small talk, passing details and anything secret. "
+        "Save as you go, without being asked: " + WHAT_TO_SAVE +
+        "Save the user's preferences too. Skip small talk, one-off tasks and anything secret. "
         "When a stored fact is wrong or out of date, memory_update(id, corrected) replaces it. "
         "memory_consolidate at the end of a session decays stale memories and merges duplicates."
 )
 TOOLS = [memory_query, memory_get, memory_observe, memory_update, memory_consolidate, memory_visualize, memory_stats]
+EVERYDAY = (memory_query, memory_get, memory_observe, memory_update)
 
 
 def build(name: str = "Recordamur", instructions: str = INSTRUCTIONS, tools=TOOLS) -> MCPServer:
     """An MCP server with these tools. The dory-memory package uses this to offer them under their old names."""
     server = MCPServer(name, instructions=instructions)
     for tool in tools:
-        server.tool()(tool)
+        server.tool(meta=ALWAYS_LOAD if tool in EVERYDAY else None)(tool)
     return server
 
 
