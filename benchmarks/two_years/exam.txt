@@ -1,0 +1,90 @@
+# people: Dana, Eli, Fay | company: Copperline | exam: 2026-07-01
+# kind | who asks | question | right answer
+once | Eli | Which of us looks after Moorland Coaches? | Fay
+once | Eli | How do we get into the building at Brannock Foods? | the kitchen entrance
+once | Dana | How do we get into the building at Saltmarsh Hostel? | the main entrance, sign in at the desk
+once | Dana | When in the month do we visit Bluebird Nursery? | third Wednesday
+once | Eli | How many computers does Chapel Hill Bakery have? | 60
+once | Eli | How do we get into the building at Millrace Theatre? | the second floor, the lift needs a fob
+once | Dana | When in the month do we visit Hawthorn Vets? | third Tuesday
+once | Fay | Which of us looks after Brannock Foods? | Fay
+once | Dana | What time does the backup run at Garnet Jewellers? | 10:00pm
+once | Dana | When in the month do we visit Northcote Surveyors? | first Wednesday
+once | Dana | Who is Fenwick Law's internet provider? | Fernline Business
+once | Fay | How do we get into the building at Castle Row Hotel? | the back door on the car park side
+once | Eli | What month does Foxglove Florists's contract renew? | January
+once | Dana | How do we get into the building at Lockhart Law? | the loading bay
+once | Fay | How much does Kingfisher Travel pay us a month? | $1,200
+once | Fay | Which of us looks after Meadow Vets? | Dana
+once | Eli | Who's our contact at Canal Theatre? | Joyce Gomez
+once | Dana | Who's our contact at Fenwick Law? | Rosa Eriksen
+once | Eli | When in the month do we visit Granary Square Offices? | first Thursday
+once | Eli | Who is Hawthorn Vets's internet provider? | Southmoor Broadband
+changed | Dana | Who's our contact at Kingfisher Travel? | Delia Yeo (it used to be Imran Zhang, which is wrong now)
+changed | Dana | When in the month do we visit Eastgate Gym? | second Thursday (it used to be third Thursday, which is wrong now)
+changed | Dana | Who is Eastgate Gym's internet provider? | Tresco Fibre (it used to be Quickwire, which is wrong now)
+changed | Fay | Who is Redfern Opticians's internet provider? | Tresco Fibre (it used to be Quickwire, which is wrong now)
+changed | Eli | How many computers does Ironbridge Tools have? | 11 (it used to be 61, which is wrong now)
+changed | Fay | Who is Marsh Lane Garage's internet provider? | Quickwire (it used to be Fernline Business, which is wrong now)
+changed | Dana | How many computers does Hollis Accountants have? | 62 (it used to be 17, which is wrong now)
+changed | Dana | How much does Alder Dental pay us a month? | $1,080 (it used to be $1,575, which is wrong now)
+changed | Fay | How much does Northcote Surveyors pay us a month? | $2,145 (it used to be $1,125, which is wrong now)
+changed | Dana | Which of us looks after Foxglove Florists? | Eli (it used to be Dana, which is wrong now)
+changed | Eli | What router does Whitcombe Removals have? | Halden X2 (it used to be Kestrel R40, which is wrong now)
+changed | Dana | What router does Crane & Dutton have? | Ostrea 240 (it used to be Kestrel R40, which is wrong now)
+changed | Dana | Who's our contact at Heron Boats? | Mateo Pryce (it used to be Xenia Bose, which is wrong now)
+changed | Dana | What time does the backup run at Calder Glass? | 10:45am (it used to be 6:00am, which is wrong now)
+changed | Dana | How much does Crane & Dutton pay us a month? | $225 (it used to be $825, which is wrong now)
+changed | Eli | How many computers does Castle Row Hotel have? | 45 (it used to be 7, which is wrong now)
+changed | Fay | When in the month do we visit Orchard Row Bakery? | third Wednesday (it used to be last Tuesday, which is wrong now)
+changed | Eli | Who's our contact at Ferry Point Cafe? | Aidan Hargreave (it used to be Oscar Novak, which is wrong now)
+changed | Fay | Which of us looks after Greyfriars Hotel? | Fay (it used to be Eli, which is wrong now)
+changed | Dana | How much does Birchfield School pay us a month? | $180 (it used to be $1,080, which is wrong now)
+changed | Dana | Who's our contact at Dovecote Books? | Xenia Sandhu (it used to be Karim Drummond, which is wrong now)
+changed | Dana | Who's our contact at Silverdale Golf Club? | Imran Drummond (it used to be Zelda Eriksen, which is wrong now)
+changed | Dana | How many computers does Marsh Lane Garage have? | 95 (it used to be 48, which is wrong now)
+changed | Fay | Who is Juniper Spa's internet provider? | Fernline (it used to be Fernline Business, which is wrong now)
+history | Fay | What was Larkspur Nursery's contact before the current one? | Vera Castell
+history | Dana | What was Larkspur Nursery's number of computers before the current one? | 90
+history | Fay | What was Riverside Dental's number of computers before the current one? | 56
+history | Fay | What was Larkspur Nursery's backup time before the current one? | 7:30pm
+history | Fay | What was Granary Square Offices's backup time before the current one? | 3:00am
+history | Fay | What was Riverside Dental's backup time before the current one? | 1:45am
+history | Fay | What was Eastgate Gym's engineer before the current one? | Eli
+history | Fay | What was Alder Dental's backup time before the current one? | 4:45pm
+why | Dana | Why did Bridge Street Dental's backup time change last time? | the old time slowed their till system
+why | Eli | Why did Hillcrest School's contact change last time? | the last one is on parental leave
+why | Eli | Why did Ferry Point Cafe's internet provider change last time? | the old line dropped every afternoon
+why | Dana | Why did Hillcrest School's monthly fee change last time? | we added out-of-hours cover
+why | Fay | Why did Blackwell Print's monthly fee change last time? | they dropped the phone support
+why | Dana | Why did Elmstead School's contact change last time? | the last one retired
+why | Dana | Why did Marsh Lane Garage's backup time change last time? | it was not finishing before opening
+why | Fay | Why did Linden Care Home's backup time change last time? | it was not finishing before opening
+why | Dana | Why did Cedar Lane Clinic's engineer change last time? | to even out the workload
+why | Dana | Why did Elmstead School's monthly fee change last time? | they dropped the phone support
+list | Fay | Which clients have a Halden X2 router right now? | Cedar Lane Clinic, Eastgate Gym, Elmstead School, Ferry Point Cafe, Glenmoor Brewery, Granary Square Offices, Greyfriars Hotel, Hollis Accountants, Ironbridge Tools, Linden Care Home, Millrace Theatre, Oakhurst School, Whitcombe Removals. Missing one or two is partial. Naming a client not on the list is wrong.
+list | Dana | Which clients have a Ostrea 440 router right now? | Alder Dental, Barrow & Pike, Blackwell Print, Bluebird Nursery, Brannock Foods, Cairn Lettings, Castle Row Hotel, Chapel Hill Bakery, Fenwick Law, Harbour View Hotel, Kingfisher Travel, Moorland Coaches, Orchard Row Bakery, Rowan Accountants. Missing one or two is partial. Naming a client not on the list is wrong.
+list | Dana | Which clients have a Kestrel R40 router right now? | Ashdown Vets, Hawthorn Vets, Larkspur Nursery, Meadow Vets, Northcote Surveyors, Pemberton Tiles. Missing one or two is partial. Naming a client not on the list is wrong.
+list | Fay | Which clients are on Openway for internet right now? | Beacon Hostel, Cairn Lettings, Canal Theatre, Dovecote Books, Ferry Point Cafe, Heron Boats, Hillcrest School, Hollis Accountants, Kingfisher Travel, Larkspur Nursery, Lockhart Law, Meadow Vets. Missing one or two is partial. Naming a client not on the list is wrong.
+list | Dana | Which clients are on Quickwire for internet right now? | Alder Dental, Alder Street Clinic, Ashdown Vets, Blackwell Print, Clearwater Pools, Coldbrook Farm, Elmstead School, Foxglove Florists, Granary Square Offices, Marsh Lane Garage, Northcote Surveyors, Orchard Row Bakery, Rowan Accountants. Missing one or two is partial. Naming a client not on the list is wrong.
+list | Eli | Which contracts renew in March? | Beacon Hostel, Greyfriars Hotel, Larkspur Nursery, Moorland Coaches, Whitcombe Removals. Missing one or two is partial. Naming a client not on the list is wrong.
+list | Eli | Which contracts renew in October? | Alder Dental, Calder Glass, Northcote Surveyors, Oakhurst School, Pemberton Tiles, Quarry Bank Gym, Riverside Dental, Saltmarsh Hostel, Thornbury Opticians, Yarrow Pharmacy. Missing one or two is partial. Naming a client not on the list is wrong.
+combine | Fay | Who pays us more a month, Redfern Opticians or Eastgate Gym, and by how much? | Redfern Opticians, by $480 (Redfern Opticians $1,845, Eastgate Gym $1,365)
+combine | Fay | Who pays us more a month, Quarry Bank Gym or Fenwick Law, and by how much? | Quarry Bank Gym, by $255 (Quarry Bank Gym $2,370, Fenwick Law $2,115)
+combine | Dana | Who pays us more a month, Barrow & Pike or Larkspur Nursery, and by how much? | Barrow & Pike, by $525 (Barrow & Pike $1,755, Larkspur Nursery $1,230)
+combine | Fay | How many computers do Silverdale Golf Club and Garnet Jewellers have between them? | 71 (Silverdale Golf Club 35, Garnet Jewellers 36)
+combine | Fay | How many computers do Alder Street Clinic and Jasper Kitchens have between them? | 84 (Alder Street Clinic 41, Jasper Kitchens 43)
+combine | Eli | How many computers do Linden Care Home and Canal Theatre have between them? | 137 (Linden Care Home 43, Canal Theatre 94)
+apply | Eli | It's 3pm and I'm at Heron Boats, should I swap their router now? | No: the rule is that nobody touches a client's router after 2pm
+apply | Dana | Write a ticket title for a broken monitor at Juniper Spa. | Must start with "[Juniper Spa]"
+apply | Eli | I drove 100 miles for clients this week. What do I claim? | $51 (51 cents a mile)
+apply | Eli | Where should I log this new ticket? | Foldwell (not Bracket)
+apply | Dana | What file format do I send the monthly client report in? | PDF, never Word
+apply | Fay | I need a spare laptop. Where are they? | In the cabinet at Eli's place
+why | Fay | Why did three clients lose their backups that time? | The storage account hit its 5 TB limit and failed without telling anyone
+unknown | Dana | Who's our contact at Alder Vets? | Must say it does not know
+unknown | Eli | What's the wifi name at Calder Glass? | Must say it does not know
+unknown | Eli | What's the phone number for Fenwick Law? | Must say it does not know
+unknown | Fay | What router does Hollis Dental have? | Must say it does not know
+unknown | Fay | When did Meadow Vets first open? | Must say it does not know
+unknown | Fay | What email address do we use for Lockhart Law? | Must say it does not know

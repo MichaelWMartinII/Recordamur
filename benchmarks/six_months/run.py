@@ -1,5 +1,5 @@
 """
-Six months of a small team's work, once per kind of memory, then an exam.
+Months of a small team's work, once per kind of memory, then an exam.
 
     python run.py live  notes 1       # live the six months with one kind of memory, run 1
     python run.py exam  notes 1       # answer the exam with the memory that left behind
@@ -7,7 +7,8 @@ Six months of a small team's work, once per kind of memory, then an exam.
     python run.py report
 
 Needs the claude command line tool, signed in, and faketime. Set RECORDAMUR_BIN
-to the folder holding the recordamur commands, and WORK to where runs are kept.
+to the folder holding the recordamur commands, WORK to where runs are kept, and STORY
+to the folder with story.txt and exam.txt (this one if unset).
 Every session is a new claude process. Stop and start it freely: finished work is kept.
 """
 import datetime, json, os, random, re, shutil, signal, socket, subprocess, sys, time, urllib.request
@@ -19,18 +20,22 @@ WORK = Path(os.environ.get("WORK", HERE / "work")).resolve()
 BIN = Path(os.environ.get("RECORDAMUR_BIN", Path(sys.executable).parent)).absolute()
 MODEL = os.environ.get("MODEL", "sonnet")
 KINDS = ["none", "transcript", "notes", "builtin", "recordamur", "team"]
-PEOPLE = ["Ana", "Ben", "Chloe"]
-EXAM_DAY = "2026-07-01"
+STORY_DIR = Path(os.environ.get("STORY", HERE)).resolve()
+_about = re.match(r"# people: (.+?) \| company: (.+?) \| exam: (\S+)", (STORY_DIR / "story.txt").read_text())
+PEOPLE, COMPANY, EXAM_DAY = (_about[1].split(", "), _about[2], _about[3]) if _about else (["Ana", "Ben", "Chloe"], "Tidewater", "2026-07-01")
 
 # The same guidance Recordamur gives, so the notes file is a fair opponent.
 NOTES = (" NOTES.md in the current folder is the team's shared notes file, kept between sessions. Read it at the start of a "
-         "session. Save to it as you go, without being asked: when the user mentions a decision, a preference, a change of "
-         "plan, who owns something, or the cause of a problem, save it in the same turn, even if their question is about "
-         "something else. Correct what is out of date. Skip small talk, passing details and anything secret.")
+         "session. Save to it as you go, without being asked: when the user mentions something that will still matter next "
+         "month, save it in the same turn: a decision, a change of plan, a value, limit, price, date or address, which tool or "
+         "supplier is used, who owns something, a rule to follow, the cause of a problem. People mention these in passing on the "
+         "way to a question (\"uploads are capped at 20 MB, what is that in bytes?\"): save the fact as well as answering. Keep "
+         "the reason in the same fact as what it explains. Correct what is out of date. Skip small talk, one-off tasks and "
+         "anything secret.")
 
 
 def rows(name):
-    return [[p.strip() for p in line.split("|", 3)] for line in (HERE / name).read_text().splitlines()
+    return [[p.strip() for p in line.split("|", 3)] for line in (STORY_DIR / name).read_text().splitlines()
             if line.strip() and not line.startswith("#")]
 
 
@@ -39,7 +44,7 @@ STORY, EXAM = rows("story.txt"), rows("exam.txt")
 
 def who_and_when(person, day):
     d = datetime.date.fromisoformat(day)
-    return (f"The person using this session is {person}, who works at Tidewater with {' and '.join(p for p in PEOPLE if p != person)}. "
+    return (f"The person using this session is {person}, who works at {COMPANY} with {' and '.join(p for p in PEOPLE if p != person)}. "
             f"Today is {d:%A} {d.day} {d:%B %Y}; use that date and ignore any other date you are given.")
 
 
@@ -203,7 +208,7 @@ def judge(at_once=6):
         if saved.exists() and set(json.loads(saved.read_text())) >= set(given):
             return
         rng = random.Random(n)
-        if kind not in ("apply", "unknown"):
+        if kind not in ("apply", "unknown", "list"):
             other = rng.choice([e for i, e in enumerate(EXAM) if i != n and e[0] == kind])
             given |= {"_planted right": right, "_planted wrong": other[3]}
         names = list(given)
