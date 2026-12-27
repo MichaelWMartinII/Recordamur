@@ -63,8 +63,11 @@ FACTS = [
     ("05-11", "Ana", "CONCEPT", "checkout-api keeps idempotency keys for 72 hours"),
     ("05-18", "Theo", "BELIEF", "Most slow searches come from one-letter prefixes"),
     ("05-26", "Priya", "PREFERENCE", "Priya wants release notes written before the merge"),
+    ("05-28", "Ben", "EVENT", "Commit a41f9c cut the timeout to 10 seconds"),
     ("06-01", "Ben", "CONCEPT", "Old order partitions move to cold storage after a year"),
     ("06-08", "Ana", "CONCEPT", "The payment provider rate limit is 100 requests per second"),
+    ("06-11", "Ana", "EVENT", "Commit 7d03e2 put the timeout back to 30 seconds"),
+    ("06-12", "Ana", "CONCEPT", "Refunds take 25 seconds at month end"),
 ]
 
 # Links an assistant would add on top of the automatic ones: (from, to, type), by opening words.
@@ -84,10 +87,13 @@ LINKS = [
     ("Search falls back", "Search results", "RELATED_TO"),
     ("To deploy", "Deploys to production", "RELATED_TO"),
     ("To deploy", "The canary gets 10%", "RELATED_TO"),
+    ("Refunds take", "Commit 7d03e2", "CAUSED"),
+    ("Commit 7d03e2", "Commit a41f9c", "RELATED_TO"),
     ("The orders table", "Old order", "RELATED_TO"),
 ]
 
 QUESTIONS = [
+    "Why do the timeout commits disagree?",
     "How long do we keep idempotency keys?",
     "What caused the rollback?",
     "What if the replica lags?",
